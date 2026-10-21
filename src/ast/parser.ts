@@ -19,7 +19,6 @@ export function parse (tokens: Token[]): AST {
 
   function parseVariableDeclaration (): VariableDeclaration {
     const identifier = consume()
-    console.log('identifier:', identifier)
 
     if (identifier?.type !== 'identifier') {
       throw new Error('Se esperaba una declaración de variable')
@@ -73,7 +72,6 @@ export function parse (tokens: Token[]): AST {
 
   while (cursor < tokens.length) {
     const token = consume()
-    console.log('token:', token)
 
     if (token?.type === 'keyword' && token.value === 'var') {
       ast.push(parseVariableDeclaration())
