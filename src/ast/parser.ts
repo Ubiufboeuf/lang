@@ -35,6 +35,13 @@ export function parse (tokens: Token[]): AST {
         throw new Error('No se puede asignar una variable a si misma')
       }
       
+      if (value.type === 'identifier') {
+        initializer = {
+          type: 'VariableAsociation',
+          variableName: value.value
+        }
+      }
+      
       if (value?.type === 'string') {
         initializer = {
           type: 'StringLiteral',
@@ -48,8 +55,6 @@ export function parse (tokens: Token[]): AST {
           value: Number(value.value)
         }
       }
-
-      console.log('value:', value)
     }
 
     return {
