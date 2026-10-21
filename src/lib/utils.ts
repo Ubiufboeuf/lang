@@ -8,6 +8,7 @@ export const getText = (str: string) => {
   return match ? (match[1] ?? match[2]) : null
 }
 export const isNumber = (str: string) => !isNaN(Number(str))
+export const isBoolean = (str: string) => str === 'true' || str === 'false'
 export function isIdentifier (str: string): boolean {
   if (/^[0-9].*/.test(str)) return false
   return true

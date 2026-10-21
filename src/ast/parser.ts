@@ -59,6 +59,13 @@ export function parse (tokens: Token[]): AST {
           value: Number(value.value)
         }
       }
+
+      if (value.type === 'boolean') {
+        initializer = {
+          type: 'BooleanLiteral',
+          value: value.value === 'true'
+        }
+      }
     }
 
     return {

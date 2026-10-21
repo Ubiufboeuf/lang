@@ -13,13 +13,18 @@ export interface NumericLiteral {
   value: number
 }
 
+export interface BooleanLiteral {
+  type: 'BooleanLiteral'
+  value: boolean
+}
+
 export interface VariableDeclaration {
   type: 'VariableDeclaration'
   identifier: string
   initializer: Initializer | undefined
 }
 
-export type Initializer = VariableAsociation | StringLiteral | NumericLiteral
+export type Initializer = VariableAsociation | StringLiteral | NumericLiteral | BooleanLiteral
 export type Node = VariableDeclaration
 
 export type AST = Node[]

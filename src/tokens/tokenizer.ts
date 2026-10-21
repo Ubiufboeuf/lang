@@ -1,5 +1,5 @@
 import { KEY_TOKENS, KEY_VALUE_TOKENS } from '../constants/tokenConstants'
-import { isIdentifier, isKeyword, isNumber, isText } from '../lib/utils'
+import { isBoolean, isIdentifier, isKeyword, isNumber, isText } from '../lib/utils'
 import type { KTokenType, KVTokenType, Token, TokenType } from '../types/tokenTypes'
 import { handleString } from './handleString'
 import { handleSeparator } from './handleSeparator'
@@ -106,6 +106,7 @@ export function getAccumulatorType (acc: string): TokenType {
   // if (acc.startsWith('//')) return 'line-comment'
   if (isText(acc)) return 'string'
   if (isNumber(acc)) return 'number'
+  if (isBoolean(acc)) return 'boolean'
   if (isKeyword(acc)) return 'keyword'
   if (isIdentifier(acc)) return 'identifier'
 
