@@ -1,5 +1,5 @@
 {
-  "name": "lang",
+  "name": "zen",
   "module": "index.ts",
   "type": "module",
   "private": true,
