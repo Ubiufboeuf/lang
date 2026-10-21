@@ -70,6 +70,8 @@ export function tokenize (code: string): Token[] {
     tokenizerStore.cursor++
   }
 
+  if (tokenizerStore.acc) handleLinebreak()
+
   return tokenizerStore.tokens
 }
 
