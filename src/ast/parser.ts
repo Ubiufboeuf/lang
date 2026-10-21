@@ -34,10 +34,6 @@ export function parse (tokens: Token[]): AST {
       if (!value) {
         throw new Error('Se esperaba una expresión')
       }
-
-      if (value.type === 'identifier' && value.value === identifier.value) {
-        throw new Error('No se puede asignar una variable a si misma')
-      }
       
       if (value.type === 'identifier') {
         initializer = {
