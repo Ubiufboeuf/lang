@@ -104,9 +104,9 @@ export function getEscapeChar (char: string): string | undefined {
 
 export function getAccumulatorType (acc: string): TokenType {
   // if (acc.startsWith('//')) return 'line-comment'
-  if (isKeyword(acc)) return 'keyword'
   if (isText(acc)) return 'string'
   if (isNumber(acc)) return 'number'
+  if (isKeyword(acc)) return 'keyword'
   if (isIdentifier(acc)) return 'identifier'
 
   console.error(`Error de sintaxis: Identificador inválido '${acc}'`)
