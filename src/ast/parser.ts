@@ -13,6 +13,10 @@ export function parse (tokens: Token[]): AST {
     return tokens[cursor++]
   }
 
+  function next () {
+    cursor++
+  }
+
   function parseVariableDeclaration (): VariableDeclaration {
     const identifier = consume()
     console.log('identifier:', identifier)
@@ -24,7 +28,7 @@ export function parse (tokens: Token[]): AST {
     let initializer: VariableDeclaration['initializer']
 
     if (currentToken()?.type === 'assign') {
-      consume()
+      next()
       const value = consume()
 
       if (!value) {
@@ -42,14 +46,14 @@ export function parse (tokens: Token[]): AST {
         }
       }
       
-      if (value?.type === 'string') {
+      if (value.type === 'string') {
         initializer = {
           type: 'StringLiteral',
           value: String(value.value)
         }
       }
       
-      if (value?.type === 'number') {
+      if (value.type === 'number') {
         initializer = {
           type: 'NumericLiteral',
           value: Number(value.value)
